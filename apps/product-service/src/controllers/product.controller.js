@@ -62,7 +62,7 @@ export const updateProductController = async(req, res, next)=>{
     try {
         const product = await updateProduct(
             req.params.productId,
-            req.user.sellerId,
+            req.user.id,
             req.validatedBody
         )
 
@@ -80,7 +80,7 @@ export const deleteProductController = async(req, res, next)=>{
     try {
         const result = await deleteproduct(
             req.params.productId,
-            req.user.sellerId
+            req.user.id
         )
 
         res.status(200).json({

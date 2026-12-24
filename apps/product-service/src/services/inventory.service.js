@@ -1,4 +1,4 @@
-import prisma from "../lib/prisma.js";
+import {prisma} from "../config/prisma.js";
 import { getApprovedSeller } from "./seller.service.js";
 
 export const updateProductStock = async (userId, productId, stock) => {
@@ -56,5 +56,59 @@ export const getProductStock = async (productId) => {
     return {
         ...product,
         inStock: product.stock > 0
+    };
+};
+
+export const reserveProductStock = async (productId, quantity) => {
+    const result = await prisma.product.updateMany({
+        where: {
+            id: productId,
+            status: "ACTIVE",
+            stock: {
+                gte: quantity
+            }
+        },
+        data: {
+            stock: {
+                decrement: quantity
+            }
+        }
+    });
+
+    if (result.count === 0) {
+        const error = new Error(
+            "Product unavailable or insufficient stock"
+        );
+        error.statusCode = 409;
+        throw error;
+    }
+
+    return {
+        productId,
+        reservedQuantity: quantity
+    };
+};
+
+export const releaseProductStock = async (productId, quantity) => {
+    const result = await prisma.product.updateMany({
+        where: {
+            id: productId
+        },
+        data: {
+            stock: {
+                increment: quantity
+            }
+        }
+    });
+
+    if (result.count === 0) {
+        const error = new Error("Product not found");
+        error.statusCode = 404;
+        throw error;
+    }
+
+    return {
+        productId,
+        releasedQuantity: quantity
     };
 };

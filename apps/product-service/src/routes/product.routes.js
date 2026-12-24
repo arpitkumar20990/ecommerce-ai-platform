@@ -1,20 +1,19 @@
 import {Router} from "express"
-import internalAuthMiddleware from "../middleware/internal-auth.middleware";
-import { validate } from "zod";
-import { createProductSchema, productQuerySchema, updateProductSchema } from "../validators/product.validator";
-import { createProductcontroller, deleteProductController, getProductByIdController, getProductsController, getSellerProductsController, updateProductController } from "../controllers/product.controller";
-import { validateQuery } from "../middleware/validate.middleware";
+import internalAuthMiddleware from "../middleware/internal-auth.middleware.js";
+import { createProductSchema, productQuerySchema, updateProductSchema } from "../validators/product.validator.js";
+import { createProductcontroller, deleteProductController, getProductByIdController, getProductsController, getSellerProductsController, updateProductController } from "../controllers/product.controller.js";
+import { validate, validateQuery } from "../middleware/validate.middleware.js";
 
 
 const ProductRouter = Router();
 
 ProductRouter.post("/", 
     internalAuthMiddleware, 
-    validate(createProductSchema), createProductcontroller
+    validate(createProductSchema), 
+    createProductcontroller
 );
 
-ProductRouter.get(
-    "/",
+ProductRouter.get("/",
     validateQuery(productQuerySchema),
     getProductsController
 )
@@ -24,14 +23,8 @@ ProductRouter.get(
     getProductByIdController
 )
 
-ProductRouter.get(
-    "/seller/me",
-    internalAuthMiddleware,
-    getSellerProductsController
-)
-
 ProductRouter.patch(
-    ":/productId",
+    "/:productId",
     internalAuthMiddleware,
     validate(updateProductSchema),
     updateProductController
@@ -42,5 +35,15 @@ ProductRouter.delete(
     internalAuthMiddleware,
     deleteProductController
 )
+
+// these routes are left to connect to the api-gateway
+
+ProductRouter.get(
+    "/seller/me",
+    internalAuthMiddleware,
+    getSellerProductsController
+)
+
+
 export default ProductRouter
 

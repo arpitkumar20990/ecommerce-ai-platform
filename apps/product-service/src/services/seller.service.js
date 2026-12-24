@@ -27,13 +27,13 @@ export const getSellerByUserId = async(userId)=>{
 
     const data = await response.json()
 
-    return data.seller;
+    return data.data
 }
 
 export const getApprovedSeller = async(userId)=>{
     const seller = await getSellerByUserId(userId)
 
-    if(!seller || seller.status != "APPROVED"){
+    if(!seller || seller.status !== "APPROVED"){
         const error = new Error("Approved seller aaccount required");
         error.statusCode = 403
         throw error

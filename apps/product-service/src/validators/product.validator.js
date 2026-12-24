@@ -6,7 +6,7 @@ export const createProductSchema = z.object({
         .min(3, "Product name must contain atleast 3 characters")
         .max(120),
 
-    description: z.object()
+    description: z.string()
         .trim()
         .max(1200)
         .optional(),

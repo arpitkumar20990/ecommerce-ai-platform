@@ -1,23 +1,43 @@
 import { Router } from "express";
-import { internalAuthMiddleware } from "../middleware/internalAuth.middleware.js";
+import  internalAuthMiddleware  from "../middleware/internal-auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
-import { updateStockSchema } from "../validators/inventory.validator.js";
+import { stockReservationSchema, updateStockSchema } from "../validators/inventory.validator.js";
 import {
     updateStockController,
-    getStockController
+    getStockController,
+    reserveStockController,
+    releaseStockController
 } from "../controllers/inventory.controller.js";
 
 const router = Router();
 
-// Public: Check stock
-router.get("/:productId/stock", getStockController);
+//ok connected
+router.get(
+    "/:productId/stock", 
+    getStockController);
 
-// Protected: Seller updates stock
+// ok connected
 router.patch(
     "/:productId/stock",
     internalAuthMiddleware,
     validate(updateStockSchema),
     updateStockController
+);
+
+
+// below two are not connected to api-gateway
+router.post(
+    "/reserve",
+    internalAuthMiddleware,
+    validate(stockReservationSchema),
+    reserveStockController
+);
+
+router.post(
+    "/release",
+    internalAuthMiddleware,
+    validate(stockReservationSchema),
+    releaseStockController
 );
 
 export default router;

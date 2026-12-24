@@ -1,6 +1,8 @@
 import {
     updateProductStock,
-    getProductStock
+    getProductStock,
+    releaseProductStock,
+    reserveProductStock
 } from "../services/inventory.service.js";
 
 export const updateStockController = async (req, res, next) => {
@@ -28,6 +30,46 @@ export const getStockController = async (req, res, next) => {
         return res.status(200).json({
             success: true,
             data: stock
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+
+export const reserveStockController = async (req, res, next) => {
+    try {
+        const { productId, quantity } = req.validatedBody;
+
+        const result = await reserveProductStock(
+            productId,
+            quantity
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Stock reserved successfully",
+            data: result
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const releaseStockController = async (req, res, next) => {
+    try {
+        const { productId, quantity } = req.validatedBody;
+
+        const result = await releaseProductStock(
+            productId,
+            quantity
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Stock released successfully",
+            data: result
         });
     } catch (error) {
         next(error);

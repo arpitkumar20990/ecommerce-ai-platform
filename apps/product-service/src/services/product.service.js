@@ -1,3 +1,4 @@
+import { prisma } from "../config/prisma.js";
 import { getApprovedSeller, getSellerByUserId } from "./seller.service.js"
 
 
@@ -134,7 +135,7 @@ export const updateProduct =async(
     updateData,
 )=>{
     const seller = await getApprovedSeller(userId);
-const sellerId = seller.id;
+    const sellerId = seller.id;
     const result = await prisma.product.updateMany({
         where :{
             id : productId,
@@ -158,7 +159,7 @@ const sellerId = seller.id;
 
 export const deleteproduct= async(productId, userId)=>{
     const seller = await getApprovedSeller(userId);
-const sellerId = seller.id;
+    const sellerId = seller.id;
     const result = await prisma.product.updateMany({
         where : {
             id : productId,
