@@ -34,14 +34,14 @@ export const getProductDetails = async (userId, productId) => {
 };
 
 
-export const reserveStock = async (userId, productId, quantity) => {
+export const reserveStock = async (userId, orderId, productId, quantity) => {
     const response = await fetch(
         `${PRODUCT_SERVICE_URL}/api/inventory/reserve`,
         {
             method: "POST",
             headers: getHeaders(userId),
-            body: JSON.stringify({ productId, quantity }),
-            signal: AbortSignal.timeout(5000)
+            body: JSON.stringify({ orderId, productId, quantity }),
+            signal: AbortSignal.timeout(15000)
         }
     );
 
@@ -59,14 +59,14 @@ export const reserveStock = async (userId, productId, quantity) => {
 };
 
 
-export const releaseStock = async (userId, productId, quantity) => {
+export const releaseStock = async (userId, orderId, productId) => {
     const response = await fetch(
         `${PRODUCT_SERVICE_URL}/api/inventory/release`,
         {
             method: "POST",
             headers: getHeaders(userId),
-            body: JSON.stringify({ productId, quantity }),
-            signal: AbortSignal.timeout(5000)
+            body: JSON.stringify({orderId,productId}),
+            signal: AbortSignal.timeout(15000)
         }
     );
 

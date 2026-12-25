@@ -23,6 +23,12 @@ enum ProductStatus{
   INACTIVE
 }
 
+enum ReservationStatus {
+  RESERVED
+  RELEASED
+  CONSUMED
+}
+
 model Product {
   id String @id @default(uuid())
   sellerId String?
@@ -42,4 +48,20 @@ model Product {
   @@index([category])
   @@index([status, source])
   @@map("products")
+}
+
+model InventoryReservation {
+  id          String @id @default(cuid())
+  orderId     String
+  productId   String
+  quantity    Int
+  status      ReservationStatus @default(RESERVED)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([orderId, productId])
+  @@index([orderId])
+  @@index([productId])
+  @@map("inventory_reservations")
 }

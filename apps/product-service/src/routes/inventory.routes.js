@@ -1,7 +1,11 @@
 import { Router } from "express";
 import  internalAuthMiddleware  from "../middleware/internal-auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
-import { stockReservationSchema, updateStockSchema } from "../validators/inventory.validator.js";
+import {
+    stockReleaseSchema,
+    stockReservationSchema,
+    updateStockSchema
+} from "../validators/inventory.validator.js";
 import {
     updateStockController,
     getStockController,
@@ -36,7 +40,7 @@ router.post(
 router.post(
     "/release",
     internalAuthMiddleware,
-    validate(stockReservationSchema),
+    validate(stockReleaseSchema),
     releaseStockController
 );
 

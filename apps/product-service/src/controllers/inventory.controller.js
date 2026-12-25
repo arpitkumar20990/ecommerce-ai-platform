@@ -40,9 +40,10 @@ export const getStockController = async (req, res, next) => {
 
 export const reserveStockController = async (req, res, next) => {
     try {
-        const { productId, quantity } = req.validatedBody;
+        const { orderId, productId, quantity } = req.validatedBody;
 
         const result = await reserveProductStock(
+            orderId,
             productId,
             quantity
         );
@@ -59,11 +60,11 @@ export const reserveStockController = async (req, res, next) => {
 
 export const releaseStockController = async (req, res, next) => {
     try {
-        const { productId, quantity } = req.validatedBody;
+        const { orderId, productId } = req.validatedBody;
 
         const result = await releaseProductStock(
-            productId,
-            quantity
+            orderId,
+            productId
         );
 
         return res.status(200).json({
